@@ -770,13 +770,29 @@ public class ManageProducts extends JPanel implements ActionListener, MouseListe
 		GUI();
 	}
 
-	@Override
+    @Override
 	public void actionPerformed(ActionEvent e) {
 		CardLayout cardLayout = (CardLayout)container.getLayout();
 		Object o = e.getSource();
+		
 		if (o == btn2) return;
 		if (o == btn1) cardLayout.show(container, "Manage Staff");
-		if (o == btnAdd1) {
+		
+		else if (o == btnOut) {
+            int confirm = JOptionPane.showConfirmDialog(this, 
+                "Are you sure you want to log out, Admin? 🎀", "Sign Out Confirm", 
+                JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+                
+            if (confirm == JOptionPane.YES_OPTION) {
+                JFrame frame = (JFrame) SwingUtilities.getWindowAncestor(this);
+                if (frame != null) {
+                    frame.dispose(); 
+                    new Program.Login();
+                }
+            }
+		}
+		
+		else if (o == btnAdd1) {
 			int row = tableList.getSelectedRow();
 			if (row == -1) {
 				lblCon.setText("Chưa chọn danh mục nào");
@@ -956,7 +972,6 @@ public class ManageProducts extends JPanel implements ActionListener, MouseListe
 			getAllCategories();
 		}
 	}
-
 	@Override
 	public void mouseClicked(MouseEvent e) {
 		Object o = e.getSource();

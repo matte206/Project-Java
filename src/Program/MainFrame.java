@@ -6,13 +6,13 @@ import java.sql.DriverManager;
 import Admin.*;
 
 public class MainFrame extends JFrame{
+    private static final long serialVersionUID = 1L;
 	Connection conn;
 	private Connection getConnection()
 	{
-		//Trong folder Java\Lý Thuyết
 		String url = "jdbc:sqlserver://localhost:1433;databaseName=QLSHOP;encrypt=true;trustServerCertificate=true";
 		String user = "sa";
-		String password = "Sa@1234567890"; // 	
+		String password = "123456"; // 	
 
 		try
 		{
@@ -43,9 +43,8 @@ public class MainFrame extends JFrame{
         add(container);
         setVisible(true);
     }
-	public static void main(String[] args)
-	{
-		new MainFrame();
-	}
+    public static void main(String[] args) {
+        new Program.Login(); 
+    }
 }
 

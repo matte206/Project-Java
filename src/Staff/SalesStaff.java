@@ -1,7 +1,6 @@
 package Staff; 
 
 import java.awt.*;
-import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;
@@ -10,11 +9,12 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 public class SalesStaff extends JFrame {
+    private static final long serialVersionUID = 1L;
     String url = "jdbc:sqlserver://localhost:1433;databaseName=QLSHOP;encrypt=true;trustServerCertificate=true;";
     String user = "sa";
     String password = "123456"; 
 
-    int currentStaffId = 1;
+    int currentStaffId;
 
     JTabbedPane tabbedPane;
     JPanel pnlPersonalInfo, pnlShopping;
@@ -28,11 +28,60 @@ public class SalesStaff extends JFrame {
     Color pastelBlue = new Color(209, 233, 255);
     Color skyBlue = new Color(135, 206, 235);
 
-    public SalesStaff() {
+    public SalesStaff(int staffId) {
+        this.currentStaffId = staffId; // Lấy ID từ trang Login truyền qua
+
         setTitle("Sales Staff System - Pastel Edition");
         setSize(1300, 800);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
+
+        JPanel pnlHeader = new JPanel(new GridBagLayout());
+        pnlHeader.setBackground(skyBlue); // Nền xanh tone-sur-tone với giao diện
+
+        // 1. Nút Sign Out
+        JButton btnOut = new JButton("Sign out");
+        btnOut.setBorder(null);
+        btnOut.setBackground(new Color(100, 149, 237)); // Màu xanh đậm cho nổi bật
+        btnOut.setForeground(Color.white);
+        btnOut.setPreferredSize(new Dimension(100, 30));
+        btnOut.addActionListener(e -> {
+            int confirm = JOptionPane.showConfirmDialog(this, 
+                "Are you sure you want to sign out?", "Sign Out Confirm", 
+                JOptionPane.YES_NO_OPTION);
+            if (confirm == JOptionPane.YES_OPTION) {
+                this.dispose(); // Đóng form bán hàng
+                new Program.Login(); // Trở về màn hình Login
+            }
+        });
+
+        // 2. Icon Staff và Tên
+        JLabel lblStaffIcon = new JLabel("Staff");
+        lblStaffIcon.setForeground(Color.white);
+        lblStaffIcon.setFont(new Font("Arial", Font.BOLD, 15));
+        try {
+            // Tạm thời dùng icon admin.png, chị có thể đổi thành staff.png nếu có nhé
+            ImageIcon icon = new ImageIcon(getClass().getResource("/image/admin.png")); 
+            lblStaffIcon.setIcon(icon);
+        } catch (Exception ex) {}
+
+        GridBagConstraints gbcHeader = new GridBagConstraints();
+        
+        // Căn nút Sign out sang góc TRÁI
+        gbcHeader.gridx = 0;
+        gbcHeader.gridy = 0;
+        gbcHeader.weightx = 1; 
+        gbcHeader.weighty = 1; 
+        gbcHeader.fill = GridBagConstraints.NONE;
+        gbcHeader.anchor = GridBagConstraints.WEST;
+        gbcHeader.insets = new Insets(10, 20, 10, 10); 
+        pnlHeader.add(btnOut, gbcHeader);
+
+        // Căn Icon Staff sang góc PHẢI
+        gbcHeader.gridx = 1;
+        gbcHeader.anchor = GridBagConstraints.EAST;
+        gbcHeader.insets = new Insets(10, 10, 10, 20); 
+        pnlHeader.add(lblStaffIcon, gbcHeader);
 
         tabbedPane = new JTabbedPane();
         tabbedPane.setBackground(skyBlue);
@@ -53,14 +102,19 @@ public class SalesStaff extends JFrame {
         lblTab2.setFont(new Font("Arial", Font.BOLD, 14));
         tabbedPane.setTabComponentAt(1, lblTab2); 
 
-        add(tabbedPane);
+        // Chia bố cục lại: Header nằm trên cùng (NORTH), TabbedPane ở giữa (CENTER)
+        setLayout(new BorderLayout());
+        add(pnlHeader, BorderLayout.NORTH);
+        add(tabbedPane, BorderLayout.CENTER);
         
         loadStaffData();
         loadProductData("");
         
+        // ✨ Lấy tên thật của nhân viên (ví dụ: Ngọc Trân) từ SQL đắp lên chữ Staff
+        lblStaffIcon.setText("Staff: " + txtStaffName.getText());
+
         setVisible(true);
     }
-
     void initPersonalInfoTab() {
         pnlPersonalInfo = new JPanel(new GridBagLayout());
         pnlPersonalInfo.setBackground(pastelBlue);
@@ -447,9 +501,5 @@ public class SalesStaff extends JFrame {
         scrollPane.setPreferredSize(new Dimension(650, 500)); 
 
         JOptionPane.showMessageDialog(this, scrollPane, "Digital Invoice", JOptionPane.PLAIN_MESSAGE);
-    }
-
-    public static void main(String[] args) {
-        new SalesStaff();
     }
 }
