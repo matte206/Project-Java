@@ -321,6 +321,19 @@ public class ManageStaff extends JPanel implements ActionListener{
 		Object o = e.getSource();
 		if (o == btn1) return;
 		if (o == btn2) cardLayout.show(container, "Manage Product");
+		else if (o == btnOut) {
+            int confirm = JOptionPane.showConfirmDialog(this,
+                "Are you sure you want to log out, Admin? 🎀", "Sign Out Confirm",
+                JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+            if (confirm == JOptionPane.YES_OPTION) {
+                JFrame frame = (JFrame) SwingUtilities.getWindowAncestor(this);
+                if (frame != null) {
+                    frame.dispose();
+                    new Program.Login();
+                }
+            }
+		}
 		else if (o == btnAdd) {
 			JFrame frame = (JFrame) SwingUtilities.getWindowAncestor(container);
 		    AddStaffPopup popup = new AddStaffPopup(frame);
